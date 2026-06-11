@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartBanana — Multi-Cloud & Cross-Platform Workspace Migration</title>
+  <meta name="description"
+    content="SmartBanana is the fastest, most secure way to migrate emails, files, calendars, and photos between Google Workspace, Microsoft 365, iCloud, Dropbox, and local servers — in minutes, not days." />
+  <meta property="og:title" content="SmartBanana — Secure Multi-Cloud Workspace Migration" />
+  <meta property="og:description"
+    content="Move your entire workspace — emails, files, photos, calendars, and contacts — between Google Workspace, Microsoft 365, iCloud, Dropbox, and On-Premises servers with live progress tracking. Built on Rust for blazing speed." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo-link">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="t"
+                d="M -3.5,2 L -0.6,-3 A 0.8,0.8 0 0 1 0.6,-3 L 3.5,2 A 0.8,0.8 0 0 1 2.8,3 L -2.8,3 A 0.8,0.8 0 0 1 -3.5,2 Z" />
+            </defs>
+            <!-- Row 0 Blue Circles -->
+            <circle cx="13" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="22" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="31" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="40" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="49" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="58" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="67" cy="12.5" r="1.8" fill="#1a73e8" />
+            <!-- Row 0 Triangles -->
+            <use href="#t" x="13" y="23" fill="#ffb7d5" />
+            <use href="#t" x="22" y="23" fill="#ffb7d5" />
+            <use href="#t" x="31" y="23" fill="#ffb7d5" />
+            <use href="#t" x="40" y="23" fill="#ffd100" />
+            <use href="#t" x="49" y="23" fill="#ffd100" />
+            <use href="#t" x="58" y="23" fill="#ea4335" />
+            <use href="#t" x="67" y="23" fill="#34a853" />
+            <!-- Row 1 Triangles -->
+            <use href="#t" x="17.5" y="30.8" fill="#ffb7d5" />
+            <use href="#t" x="26.5" y="30.8" fill="#ffb7d5" />
+            <use href="#t" x="35.5" y="30.8" fill="#ffd100" />
+            <use href="#t" x="44.5" y="30.8" fill="#ffd100" />
+            <use href="#t" x="53.5" y="30.8" fill="#ea4335" />
+            <use href="#t" x="62.5" y="30.8" fill="#34a853" />
+            <!-- Row 2 Triangles -->
+            <use href="#t" x="22" y="38.6" fill="#ffb7d5" />
+            <use href="#t" x="31" y="38.6" fill="#ffd100" />
+            <use href="#t" x="40" y="38.6" fill="#ffd100" />
+            <use href="#t" x="49" y="38.6" fill="#ea4335" />
+            <use href="#t" x="58" y="38.6" fill="#34a853" />
+            <!-- Row 3 Triangles -->
+            <use href="#t" x="26.5" y="46.4" fill="#ffd100" />
+            <use href="#t" x="35.5" y="46.4" fill="#ffd100" />
+            <use href="#t" x="44.5" y="46.4" fill="#ea4335" />
+            <use href="#t" x="53.5" y="46.4" fill="#34a853" />
+            <!-- Row 4 Triangles -->
+            <use href="#t" x="31" y="54.2" fill="#ea4335" />
+            <use href="#t" x="40" y="54.2" fill="#ea4335" />
+            <use href="#t" x="49" y="54.2" fill="#34a853" />
+            <!-- Row 5 Triangles -->
+            <use href="#t" x="35.5" y="62" fill="#34a853" />
+            <use href="#t" x="44.5" y="62" fill="#34a853" />
+            <!-- Row 6 Triangles -->
+            <use href="#t" x="40" y="69.8" fill="#34a853" />
+          </svg>
+        </div>
+        <span>SmartBanana</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features" id="nav-features">Features</a></li>
+        <li><a href="#how-it-works" id="nav-howitworks">How It Works</a></li>
+        <li><a href="#security" id="nav-security">Security</a></li>
+        <li><a href="#pricing" id="nav-pricing">Pricing</a></li>
+        <li><a href="#faq" id="nav-faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <button class="btn-theme-toggle" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="theme-icon sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="#invite-modal" class="btn btn-ghost btn-invite-trigger" id="nav-signin-btn">Sign In</a>
+        <a href="#invite-modal" class="btn btn-primary btn-invite-trigger" id="nav-getstarted-btn">Request Invite</a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-badge" id="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Now supporting Gmail · Drive · Photos · Calendar · Contacts · Keep</span>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        Migrate your entire<br />
+        <b>Cloude Workspace</b><br />
+        in minutes
+      </h1>
+
+      <p class="hero-subtitle" id="hero-subtitle">
+        SmartBanana is the fastest, most secure way to migrate emails, files, photos, calendars, and contacts between Google Workspace, Microsoft 365, iCloud, Dropbox, and On-Premises servers — with real-time progress tracking.
+      </p>
+
+      <div class="hero-actions" id="hero-actions">
+        <a href="#invite-modal" class="btn btn-primary btn-pill btn-xl btn-invite-trigger" id="hero-cta-primary">
+          Request Invite
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M9 1L7.59 2.41L13.17 8H1V10H13.17L7.59 15.59L9 17L17 9L9 1Z" fill="currentColor"></path>
+          </svg>
+        </a>
+        <a href="#how-it-works" class="btn btn-outline btn-pill btn-xl" id="hero-cta-secondary">
+          See How It Works
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M9 1L7.59 2.41L13.17 8H1V10H13.17L7.59 15.59L9 17L17 9L9 1Z" fill="currentColor"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">6</span>
+          <span class="stat-label">Data Types</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">0</span>
+          <span class="stat-label">Data Stored</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Accounts</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">Rust</span>
+          <span class="stat-label">Powered Backend</span>
+        </div>
+      </div>
+
+      <!-- Live Migration Preview -->
+      <div class="hero-demo" id="hero-demo">
+        <div class="demo-header">
+          <div class="demo-dots">
+            <span class="demo-dot demo-dot-red"></span>
+            <span class="demo-dot demo-dot-yellow"></span>
+            <span class="demo-dot demo-dot-green"></span>
+          </div>
+          <span class="demo-title">SmartBanana — Live Migration Console</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-accounts">
+            <div class="demo-account">
+              <div class="demo-avatar demo-avatar-src">JD</div>
+              <div class="demo-account-info">
+                <span class="demo-account-name">john.doe@gmail.com</span>
+                <span class="demo-account-role">Source Account</span>
+              </div>
+            </div>
+            <div class="demo-arrow">
+              <div class="demo-arrow-line">
+                <div class="demo-particle"></div>
+                <div class="demo-particle demo-particle-2"></div>
+                <div class="demo-particle demo-particle-3"></div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </div>
+            <div class="demo-account">
+              <div class="demo-avatar demo-avatar-dst">JD</div>
+              <div class="demo-account-info">
+                <span class="demo-account-name">john.doe@company.com</span>
+                <span class="demo-account-role">Destination Account</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-progress-list" id="demo-progress-list">
+            <div class="demo-progress-item" data-done="true">
+              <div class="demo-progress-icon demo-progress-done">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20,6 9,17 4,12" />
+                </svg>
+              </div>
+              <div class="demo-progress-content">
+                <div class="demo-progress-label">
+                  <span>✉️ Gmail Migration</span>
+                  <span class="demo-progress-pct">100%</span>
+                </div>
+                <div class="demo-progress-bar-wrap">
+                  <div class="demo-progress-bar" style="width:100%;background:var(--color-success)"></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-progress-item" data-done="true">
+              <div class="demo-progress-icon demo-progress-done">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20,6 9,17 4,12" />
+                </svg>
+              </div>
+              <div class="demo-progress-content">
+                <div class="demo-progress-label">
+                  <span>📁 Google Drive</span>
+                  <span class="demo-progress-pct">100%</span>
+                </div>
+                <div class="demo-progress-bar-wrap">
+                  <div class="demo-progress-bar" style="width:100%;background:var(--color-success)"></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-progress-item active" id="demo-active-item">
+              <div class="demo-progress-icon demo-progress-active">
+                <div class="demo-spinner"></div>
+              </div>
+              <div class="demo-progress-content">
+                <div class="demo-progress-label">
+                  <span>🖼️ Google Photos</span>
+                  <span class="demo-progress-pct" id="demo-active-pct">67%</span>
+                </div>
+                <div class="demo-progress-bar-wrap">
+                  <div class="demo-progress-bar demo-progress-bar-active" id="demo-active-bar" style="width:67%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-progress-item demo-progress-pending">
+              <div class="demo-progress-icon demo-progress-waiting">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12,6 12,12 16,14" />
+                </svg>
+              </div>
+              <div class="demo-progress-content">
+                <div class="demo-progress-label">
+                  <span>📅 Calendar Events</span>
+                  <span class="demo-progress-pct">Queued</span>
+                </div>
+                <div class="demo-progress-bar-wrap">
+                  <div class="demo-progress-bar" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-log">
+            <div class="demo-log-line">
+              <span class="demo-log-time">14:22:01</span>
+              <span class="demo-log-text demo-log-success">✓ Gmail migration completed — 14,382 messages
+                transferred</span>
+            </div>
+            <div class="demo-log-line">
+              <span class="demo-log-time">14:23:44</span>
+              <span class="demo-log-text demo-log-success">✓ Drive migration completed — 2.3 GB files migrated</span>
+            </div>
+            <div class="demo-log-line demo-log-active">
+              <span class="demo-log-time">14:24:12</span>
+              <span class="demo-log-text demo-log-info">⟳ Migrating Google Photos batch 3/5 — 1,240 photos
+                uploaded</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOGOS / TRUST ===================== -->
+  <section class="trust-bar" id="trust-bar">
+    <div class="container">
+      <p class="trust-label">Trusted integrations across major cloud networks and local servers</p>
+      <div class="trust-logos">
+        <div class="trust-logo-item" title="Google Workspace">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+          <span>Google Workspace</span>
+        </div>
+        <div class="trust-logo-item" title="Microsoft 365">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="8" height="8" />
+            <rect x="13" y="3" width="8" height="8" />
+            <rect x="3" y="13" width="8" height="8" />
+            <rect x="13" y="13" width="8" height="8" />
+          </svg>
+          <span>Microsoft 365</span>
+        </div>
+        <div class="trust-logo-item" title="Apple iCloud">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00a2ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19c2.5 0 4.5-2 4.5-4.5 0-2-1.5-3.5-3.5-4-.3 0-.6-.1-.9-.1-1.4-4-5.6-5.8-9.6-4.4C5.2 7.1 3.5 9.7 3.5 12.5c0 3 2.5 5.5 5.5 5.5h8.5z" />
+          </svg>
+          <span>Apple iCloud</span>
+        </div>
+        <div class="trust-logo-item" title="Dropbox">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0061ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+            <line x1="12" y1="22" x2="12" y2="12" />
+          </svg>
+          <span>Dropbox</span>
+        </div>
+        <div class="trust-logo-item" title="On-Premises Server">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="6" rx="1" />
+            <rect x="2" y="9" width="20" height="6" rx="1" />
+            <rect x="2" y="16" width="20" height="6" rx="1" />
+            <line x1="6" y1="5" x2="6.01" y2="5" />
+            <line x1="6" y1="12" x2="6.01" y2="12" />
+            <line x1="6" y1="19" x2="6.01" y2="19" />
+          </svg>
+          <span>On-Premises</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STICKY JUMPLINKS ===================== -->
+  <div class="sticky-jumplinks-wrapper" id="sticky-nav">
+    <div class="container">
+      <div class="sticky-jumplinks-layout">
+        <ul class="sticky-jumplinks-list">
+          <li><a href="#use-cases" class="jumplink active">Use Cases</a></li>
+          <li><a href="#features" class="jumplink">Features</a></li>
+          <li><a href="#security" class="jumplink">Security</a></li>
+          <li><a href="#pricing" class="jumplink">Pricing</a></li>
+          <li><a href="#faq" class="jumplink">FAQ</a></li>
+        </ul>
+        <div class="sticky-jumplinks-cta">
+          <a href="#invite-modal" class="btn btn-primary btn-pill btn-invite-trigger">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== USE CASES / PERSONAS (DYNAMIC) ===================== -->
+  <section class="section usecases-section" id="use-cases">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Choose Your Journey</div>
+        <h2 class="section-title">Designed for your<br /><b>exact migration story</b></h2>
+        <p class="section-subtitle">Select a profile below to see how SmartBanana solves real-world data ownership and
+          security challenges.</p>
+      </div>
+
+      <div class="usecases-tabs-container">
+        <!-- Left: Tab Controls -->
+        <div class="usecases-tabs-list">
+          <button class="uc-tab-btn active" data-tab="switcher">
+            <div class="tab-btn-icon purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+                <path d="M6 6h10M6 10h10" />
+              </svg>
+            </div>
+            <div class="tab-btn-text">
+              <h4>The Account Switcher</h4>
+              <span>Personal & Students</span>
+            </div>
+            <div class="tab-active-indicator"></div>
+          </button>
+
+          <button class="uc-tab-btn" data-tab="professional">
+            <div class="tab-btn-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </div>
+            <div class="tab-btn-text">
+              <h4>The Remote Professional</h4>
+              <span>Freelancers & Creators</span>
+            </div>
+            <div class="tab-active-indicator"></div>
+          </button>
+
+          <button class="uc-tab-btn" data-tab="admin">
+            <div class="tab-btn-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="tab-btn-text">
+              <h4>The Security Admin</h4>
+              <span>IT Teams & Sysadmins</span>
+            </div>
+            <div class="tab-active-indicator"></div>
+          </button>
+        </div>
+
+        <!-- Right: Tab Content Panels -->
+        <div class="usecases-panels">
+
+          <!-- Panel 1: Switcher -->
+          <div class="uc-panel active" id="uc-panel-switcher">
+            <div class="uc-panel-content">
+              <div class="uc-panel-tag purple">Personal & Education</div>
+              <h3>Save Your Work After Graduation</h3>
+              <p class="uc-quote">"My university .edu account is shutting down, and Google Takeout gives me a raw zip
+                file I can't import."</p>
+
+              <div class="uc-solutions">
+                <div class="uc-sol-item">
+                  <div class="uc-sol-check">✓</div>
+                  <div>
+                    <strong>Direct Copy</strong>: Connect both accounts and stream your Gmail, Drive, Photos, Calendar,
+                    and Contacts directly—no local downloads required.
+                  </div>
+                </div>
+                <div class="uc-sol-item">
+                  <div class="uc-sol-check">✓</div>
+                  <div>
+                    <strong>Folder Path Integrity</strong>: Skips downloading raw files; automatically reconstructs your
+                    folder structures and keeps metadata intact in your new account.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="uc-panel-visual">
+              <div class="visual-mock-flow">
+                <div class="visual-node">
+                  <div class="visual-node-icon purple-glow">.edu</div>
+                  <span>Old School Mail</span>
+                </div>
+                <div class="visual-flow-line">
+                  <div class="visual-dot-particle purple-particle"></div>
+                </div>
+                <div class="visual-node">
+                  <div class="visual-node-icon google-glow">Gmail</div>
+                  <span>New Personal Account</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Professional -->
+          <div class="uc-panel" id="uc-panel-professional">
+            <div class="uc-panel-content">
+              <div class="uc-panel-tag blue">Freelancers & Creators</div>
+              <h3>Retain Your Professional Portfolios</h3>
+              <p class="uc-quote">"I am finishing my contract. I need to copy my work portfolios and design files to my
+                personal archive before my corporate access expires."</p>
+
+              <div class="uc-solutions">
+                <div class="uc-sol-item">
+                  <div class="uc-sol-check">✓</div>
+                  <div>
+                    <strong>Selective Sync Filtration</strong>: Search, filter, and choose exactly which Google Drive
+                    labels, mail folders, or photo albums to migrate, leaving client-confidential data behind.
+                  </div>
+                </div>
+                <div class="uc-sol-item">
+                  <div class="uc-sol-check">✓</div>
+                  <div>
+                    <strong>Metadata Preservation</strong>: Keep tags, creation timestamps, and folder trees perfectly
+                    intact, ensuring your reference work is ready when you are.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="uc-panel-visual">
+              <div class="visual-mock-flow">
+                <div class="visual-node">
+                  <div class="visual-node-icon blue-glow">Work</div>
+                  <span>Client Workspace</span>
+                </div>
+                <div class="visual-flow-line">
+                  <div class="visual-dot-particle blue-particle"></div>
+                </div>
+                <div class="visual-node">
+                  <div class="visual-node-icon purple-glow">Archive</div>
+                  <span>Personal Archive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Admin -->
+          <div class="uc-panel" id="uc-panel-admin">
+            <div class="uc-panel-content">
+              <div class="uc-panel-tag green">IT Teams & Sysadmins</div>
+              <h3>Zero Central Honey-Pot Compliance</h3>
+              <p class="uc-quote">"We cannot trust third-party SaaS migrators with our client tokens. If their cloud
+                gets breached, our company is liable."</p>
+
+              <div class="uc-solutions">
+                <div class="uc-sol-item">
+                  <div class="uc-sol-check">✓</div>
+                  <div>
+                    <strong>Self-Managed Base</strong>: Run the entire application locally via Docker. Credentials,
+                    session metadata, and actual file bytes are kept strictly inside your firewall subnet.
+                  </div>
+                </div>
+                <div class="uc-sol-item">
+                  <div class="uc-sol-check">✓</div>
+                  <div>
+                    <strong>Direct NAS & SFTP Target</strong>: Connect local file servers (NAS, Samba shares, secure
+                    local SFTP hosts) to migrate directly into local disk arrays.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="uc-panel-visual">
+              <div class="visual-mock-flow">
+                <div class="visual-node">
+                  <div class="visual-node-icon green-glow">Cloud</div>
+                  <span>Google / MS Cloud</span>
+                </div>
+                <div class="visual-flow-line">
+                  <div class="visual-dot-particle green-particle"></div>
+                </div>
+                <div class="visual-node">
+                  <div class="visual-node-icon onprem-glow">NAS</div>
+                  <span>On-Prem Server (Base)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Features</div>
+        <h2 class="section-title">Everything you need to migrate<br /><b>without the headaches</b></h2>
+        <p class="section-subtitle">SmartBanana handles the complexity — rate limits, OAuth token refreshes, stream
+          proxying — so you can focus on what matters.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <!-- Card 1: Cross-Account Migration -->
+        <div class="feature-card reversible-card" id="feature-card-migration">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-blue"></div>
+              <div class="feature-icon feature-icon-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Workspace Migration Engine</h3>
+              <p>Seamlessly migrate Gmail, Drive, Photos, Calendar, Contacts, and Keep Notes between accounts.</p>
+              <div class="feature-tags">
+                <span class="feature-tag">Gmail</span>
+                <span class="feature-tag">Drive</span>
+                <span class="feature-tag">Photos</span>
+              </div>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-blue"></div>
+              <h4>Migration Engine Tech</h4>
+              <p>Connects directly via Google APIs to move your mail archives (EML), Drive folder hierarchies, albums,
+                contacts (vCard), calendar events (ICS), and notes (JSON) in memory without third-party storage.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Cross-Platform (Pro) -->
+        <div class="feature-card reversible-card feature-card-pro-highlight" id="feature-card-crossplatform">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-purple"></div>
+              <div class="feature-card-pro-badge" id="crossplatform-pro-badge">Pro</div>
+              <div class="feature-icon feature-icon-purple">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <h3>Cross-Platform Sync</h3>
+              <p>Migrate your workspace data between Google, Microsoft 365, OneDrive, iCloud, and Dropbox.</p>
+              <div class="feature-tags">
+                <span class="feature-tag feature-tag-pro">→ Microsoft 365</span>
+                <span class="feature-tag feature-tag-pro">→ iCloud</span>
+              </div>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-purple"></div>
+              <h4>Cross-Platform Conversion</h4>
+              <p>Converts proprietary mail structures, contact metadata, and folder trees between Office 365 Exchange,
+                iCloud vCard API, and Dropbox folder systems in real-time, mapping permissions dynamically.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: On-Premises (Team) -->
+        <div class="feature-card reversible-card feature-card-pro-highlight" id="feature-card-onprem">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-green"></div>
+              <div class="feature-card-pro-badge" id="onprem-team-badge">Team</div>
+              <div class="feature-icon feature-icon-green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                  <line x1="6" y1="6" x2="6.01" y2="6" />
+                  <line x1="6" y1="18" x2="6.01" y2="18" />
+                </svg>
+              </div>
+              <h3>On-Premises Servers</h3>
+              <p>Securely sync your workspace files and databases with local network drives and private NAS devices.</p>
+              <div class="feature-tags">
+                <span class="feature-tag feature-tag-pro"
+                  style="color:#10b981;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.05);">→ Local
+                  NAS</span>
+                <span class="feature-tag feature-tag-pro"
+                  style="color:#10b981;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.05);">→ SFTP
+                  Server</span>
+              </div>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-green"></div>
+              <h4>Private Network Engine</h4>
+              <p>Backs up directories and logs through local SFTP, Samba/SMB, and NAS ports. SmartBanana acts as a
+                bridge behind your corporate firewall, ensuring zero external visibility.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Real-Time SSE -->
+        <div class="feature-card reversible-card" id="feature-card-realtime">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-cyan"></div>
+              <div class="feature-icon feature-icon-cyan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
+                </svg>
+              </div>
+              <h3>Real-Time SSE Sync</h3>
+              <p>Watch your migration happen live with per-service progress bars and a streaming log feed.</p>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-cyan"></div>
+              <h4>SSE Progress Streams</h4>
+              <p>Establishes a persistent Server-Sent Events HTTP connection. The backend streams transfer logs, speeds,
+                and percentages directly, rendering instant UI progress bar updates.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Rate Limiting -->
+        <div class="feature-card reversible-card" id="feature-card-ratelimit">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-green"></div>
+              <div class="feature-icon feature-icon-green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Rate Limit Pacing</h3>
+              <p>Automatic backoff and retry logic respects Google API quotas to prevent transfer failure.</p>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-green"></div>
+              <h4>API Quota Pacing</h4>
+              <p>Listens for Google 429/503 rate limits. The migration engine automatically throttles task queues and
+                implements exponential backoff to ensure smooth completion without errors.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: OAuth2 -->
+        <div class="feature-card reversible-card" id="feature-card-oauth">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-orange"></div>
+              <div class="feature-icon feature-icon-orange">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3>Multi-Account OAuth</h3>
+              <p>Connect multiple accounts securely with HTTP-Only cookie sessions and automatic refresh tokens.</p>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-orange"></div>
+              <h4>OAuth Security Architecture</h4>
+              <p>SmartBanana stores tokens in encrypted browser-side HTTP-Only cookies. Automatic background refresh
+                keeps sessions active during long transfers without storing credentials on any database.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7: Google Console -->
+        <div class="feature-card reversible-card" id="feature-card-googleconsole">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-pink"></div>
+              <div class="feature-icon feature-icon-pink">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <h3>Built-In Workspace Console</h3>
+              <p>Browse Drive files, read Gmail threads, preview photos, and compose mail from a single panel.</p>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-pink"></div>
+              <h4>Command Center Console</h4>
+              <p>Features an interactive file explorer and email reader directly in the workspace dashboard, making it
+                easy to audit source and destination file trees before starting transfers.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8: AI Assistant -->
+        <div class="feature-card reversible-card" id="feature-card-chat">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-blue"></div>
+              <div class="feature-icon feature-icon-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <h3>AI Migration Assistant</h3>
+              <p>An intelligent assistant that answers rate limit, permissions, and transfer error questions in
+                Hindi/English.</p>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-blue"></div>
+              <h4>Assistant AI Architecture</h4>
+              <p>Uses localized language models to diagnose API logs and explain error codes (e.g. 403 scope
+                permissions). Provides actionable steps to configure Google Cloud Developer Console credentials.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 9: Rust Axum -->
+        <div class="feature-card reversible-card" id="feature-card-rust">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="feature-card-glow feature-card-glow-purple"></div>
+              <div class="feature-icon feature-icon-purple">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2" />
+                </svg>
+              </div>
+              <h3>Rust-Powered Speed</h3>
+              <p>The backend is built on Axum + Tokio for concurrent task execution, memory safety, and minimal CPU
+                overhead.</p>
+              <button class="flip-btn" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M29.5 26.5H37V29.5H29.5V37H26.5V29.5H19V26.5H26.5V19H29.5V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-back">
+              <div class="feature-card-glow feature-card-glow-purple"></div>
+              <h4>Tokio Engine Tech</h4>
+              <p>Spawns concurrent sync futures and uses non-blocking channel pipes. Handles thousands of file chunks at
+                high throughput with low RAM footprint and zero segmentation faults.</p>
+              <button class="flip-btn close" aria-label="Flip card">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="28" cy="28" r="27.5" fill="currentColor" stroke="currentColor"></circle>
+                  <path d="M19 26.5H37V29.5H19V26.5Z" fill="white"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CROSS-PLATFORM SECTION (Pro) ===================== -->
+  <section class="section crossplatform-section" id="cross-platform">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge section-badge-pro" id="crossplatform-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+            <polygon
+              points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2" />
+          </svg>
+          Pro Feature
+        </div>
+        <h2 class="section-title">Not just Google → Google.<br /><b>Go anywhere.</b></h2>
+        <p class="section-subtitle">With a SmartBanana Pro plan, escape the Google ecosystem entirely. Migrate your data
+          to leading cloud platforms — with the same live progress tracking and zero-storage privacy guarantee.</p>
+      </div>
+
+      <div class="platforms-flow" id="platforms-flow">
+        <!-- Source side -->
+        <div class="platforms-side" id="platforms-source">
+          <div class="platforms-side-label">Migrate FROM</div>
+          <div class="platform-pill platform-pill-google active" id="pl-src-google">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#4285F4,#34A853)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  fill="white" />
+                <path
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  fill="white" />
+                <path
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                  fill="white" />
+                <path
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  fill="white" />
+              </svg>
+            </div>
+            <span>Google Workspace</span>
+          </div>
+          <div class="platform-pill" id="pl-src-microsoft">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#0078d4,#00bcf2)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                <rect x="1" y="1" width="10" height="10" />
+                <rect x="13" y="1" width="10" height="10" />
+                <rect x="1" y="13" width="10" height="10" />
+                <rect x="13" y="13" width="10" height="10" />
+              </svg>
+            </div>
+            <span>Microsoft 365</span>
+          </div>
+          <div class="platform-pill" id="pl-src-icloud">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#555,#999)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+              </svg>
+            </div>
+            <span>iCloud</span>
+          </div>
+          <div class="platform-pill" id="pl-src-dropbox">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#0061ff,#0a44d6)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                <path d="M6 2L1 7l5 5-5 5 5 5 5-5-5-5 5-5-5-5zm12 0l5 5-5 5 5 5-5 5-5-5 5-5-5-5 5-5z" />
+              </svg>
+            </div>
+            <span>Dropbox</span>
+          </div>
+          <div class="platform-pill" id="pl-src-onprem">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#10b981,#059669)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+              </svg>
+            </div>
+            <span>On-Premises Server</span>
+          </div>
+        </div>
+
+        <!-- Arrow / flow -->
+        <div class="platforms-arrow" id="platforms-arrow">
+          <div class="platforms-arrow-track">
+            <div class="platforms-arrow-particle p1"></div>
+            <div class="platforms-arrow-particle p2"></div>
+            <div class="platforms-arrow-particle p3"></div>
+          </div>
+          <div class="platforms-arrow-label">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>SmartBanana Pro</span>
+          </div>
+          <svg class="platforms-arrow-svg" width="40" height="20" viewBox="0 0 40 20" fill="none">
+            <path d="M0 10 L30 10" stroke="url(#arrow-grad)" stroke-width="2" />
+            <path d="M22 4 L32 10 L22 16" stroke="url(#arrow-grad)" stroke-width="2" fill="none" />
+            <defs>
+              <linearGradient id="arrow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Destination side -->
+        <div class="platforms-side" id="platforms-dest">
+          <div class="platforms-side-label">Migrate TO</div>
+          <div class="platform-pill platform-pill-active" id="pl-dst-google">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#4285F4,#34A853)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  fill="white" />
+                <path
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  fill="white" />
+                <path
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                  fill="white" />
+                <path
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  fill="white" />
+              </svg>
+            </div>
+            <span>Google Workspace</span>
+          </div>
+          <div class="platform-pill platform-pill-active" id="pl-dst-microsoft">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#0078d4,#00bcf2)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                <rect x="1" y="1" width="10" height="10" />
+                <rect x="13" y="1" width="10" height="10" />
+                <rect x="1" y="13" width="10" height="10" />
+                <rect x="13" y="13" width="10" height="10" />
+              </svg>
+            </div>
+            <span>Microsoft 365</span>
+          </div>
+          <div class="platform-pill platform-pill-active" id="pl-dst-onedrive">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#0078d4,#0199f5)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+              </svg>
+            </div>
+            <span>OneDrive</span>
+          </div>
+          <div class="platform-pill platform-pill-active" id="pl-dst-dropbox">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#0061ff,#0a44d6)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                <path d="M6 2L1 7l5 5-5 5 5 5 5-5-5-5 5-5-5-5zm12 0l5 5-5 5 5 5-5 5-5-5 5-5-5-5 5-5z" />
+              </svg>
+            </div>
+            <span>Dropbox</span>
+          </div>
+          <div class="platform-pill platform-pill-active" id="pl-dst-onprem">
+            <div class="platform-pill-icon" style="background:linear-gradient(135deg,#10b981,#059669)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+              </svg>
+            </div>
+            <span>On-Premises Server</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="crossplatform-features" id="crossplatform-features">
+        <div class="cp-feat" id="cp-feat-1">
+          <div class="cp-feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34" />
+              <polygon points="18,2 22,6 12,16 8,16 8,12 18,2" />
+            </svg>
+          </div>
+          <div>
+            <h4>Format Conversion</h4>
+            <p>Emails, contacts, and calendar events are automatically converted to the destination platform's native
+              format.</p>
+          </div>
+        </div>
+        <div class="cp-feat" id="cp-feat-2">
+          <div class="cp-feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
+            </svg>
+          </div>
+          <div>
+            <h4>Same Real-Time Progress</h4>
+            <p>Cross-platform jobs use the same SSE streaming progress system — watch bytes flow between clouds in
+              real-time.</p>
+          </div>
+        </div>
+        <div class="cp-feat" id="cp-feat-3">
+          <div class="cp-feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div>
+            <h4>Zero Data Stored</h4>
+            <p>The same privacy-first guarantee applies to every platform. Data flows directly between providers — never
+              through SmartBanana's disks.</p>
+          </div>
+        </div>
+        <div class="cp-feat" id="cp-feat-4">
+          <div class="cp-feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+          </div>
+          <div>
+            <h4>Selective Sync</h4>
+            <p>Choose exactly which folders, labels, or albums to migrate cross-platform. Skip what you don't need.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="crossplatform-cta" id="crossplatform-cta">
+        <a href="#pricing" class="btn btn-primary btn-xl" id="cp-upgrade-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon
+              points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2" />
+          </svg>
+          Upgrade to Pro — Unlock Cross-Platform
+        </a>
+        <p class="crossplatform-note">$9/month · Cancel anytime · 7-day free trial</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===================== DATA SOVEREIGNTY / SAFETY ===================== -->
+  <section class="section sovereignty-section" id="sovereignty">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Data Custody</div>
+        <h2 class="section-title">Zero Central Honey-Pots.<br /><b>Safe from platform hacks.</b></h2>
+        <p class="section-subtitle">Traditional migration SaaS tools store all user credentials and OAuth tokens on
+          their cloud databases. If their platform gets compromised, your data gets stolen. SmartBanana keeps you in
+          control.</p>
+      </div>
+
+      <div class="sovereignty-grid">
+        <!-- Card 1: Zero SaaS Breach Risk -->
+        <div class="sov-card" id="sov-card-1">
+          <div class="sov-card-glow red-glow-bg"></div>
+          <div class="sov-card-icon red-glow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m14.5 9.5-5 5" />
+              <path d="m9.5 9.5 5 5" />
+            </svg>
+          </div>
+          <h3>Safe from Platform Breaches</h3>
+          <p>SaaS migration services are massive targets for hackers. If their central database is compromised, hackers
+            gain access to all active user Google tokens. SmartBanana stores zero user credentials on our servers. Even
+            if our main website or account is hacked, your migration keys remain completely secure.</p>
+        </div>
+
+        <!-- Card 2: Manage Your Own Base -->
+        <div class="sov-card" id="sov-card-2">
+          <div class="sov-card-glow purple-glow-bg"></div>
+          <div class="sov-card-icon purple-glow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+            </svg>
+          </div>
+          <h3>Manage Your Own Base</h3>
+          <p>With SmartBanana, you run the database and server session. The entire Rust backend and Next.js frontend are
+            self-hostable in Docker containers on your local hardware. You manage the underlying base, memory pools, and
+            logs, ensuring that no third party ever touches your cloud connections.</p>
+        </div>
+
+        <!-- Card 3: Shield From Account Compromise -->
+        <div class="sov-card" id="sov-card-3">
+          <div class="sov-card-glow green-glow-bg"></div>
+          <div class="sov-card-icon green-glow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <h3>Shield Primary Account Hacks</h3>
+          <p>Relying on a single account is a risk—if your primary Google account gets compromised by malware or SIM
+            swaps, you lose access to all your files. SmartBanana lets you seamlessly mirror workspace files to a
+            separate cloud account or offline backup server, guarding you against a single point of failure.</p>
+        </div>
+      </div>
+
+      <!-- Live Compromise Alert Simulation widget -->
+      <div class="compromise-widget" id="compromise-widget">
+        <div class="widget-decor"></div>
+        <div class="widget-content">
+          <div class="alert-icon">
+            <span class="pulse-ring"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div class="widget-text">
+            <h4>Decentralized Security Model: No Honey-Pots</h4>
+            <p>If centralized SaaS migrators are breached, your accounts are exposed. On SmartBanana, since you manage
+              your own <span class="dest-badge onprem">Self-Hosted Docker Base</span>, your credentials never leave your
+              private session.</p>
+          </div>
+          <div class="widget-status">
+            <span class="status-dot green"></span>
+            <span>Secured Private Base Sync Active</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="section how-section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">How It Works</div>
+        <h2 class="section-title">From <b>zero to migrated</b><br />in 4 simple steps</h2>
+        <p class="section-subtitle">No technical knowledge required. SmartBanana guides you through every step with
+          clear instructions and real-time feedback.</p>
+      </div>
+
+      <div class="steps-timeline">
+        <div class="step" id="step-1">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  fill="#4285F4" stroke="none" />
+                <path
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  fill="#34A853" stroke="none" />
+                <path
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                  fill="#FBBC05" stroke="none" />
+                <path
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  fill="#EA4335" stroke="none" />
+              </svg>
+            </div>
+            <h3>Connect Your Google Accounts</h3>
+            <p>Sign in with Google OAuth2 to connect both your source and destination accounts. SmartBanana only
+              requests the minimum permissions needed — and you can revoke access anytime from Google's security
+              dashboard.</p>
+          </div>
+          <div class="step-visual step-visual-1">
+            <div class="step-card">
+              <div class="step-card-avatar" style="background:linear-gradient(135deg,#4285F4,#34A853)">A</div>
+              <div class="step-card-text">
+                <div class="step-card-name">alice@gmail.com</div>
+                <div class="step-card-status connected">● Connected</div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-card-avatar" style="background:linear-gradient(135deg,#EA4335,#FBBC05)">A</div>
+              <div class="step-card-text">
+                <div class="step-card-name">alice@company.com</div>
+                <div class="step-card-status connected">● Connected</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step step-reverse" id="step-2">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </div>
+            <h3>Choose What to Migrate</h3>
+            <p>Select the source account, destination account, and pick which data types to transfer: Gmail, Drive,
+              Photos, Calendar, Contacts, and/or Keep Notes. Mix and match to fit your needs.</p>
+          </div>
+          <div class="step-visual step-visual-2">
+            <div class="step-checklist">
+              <div class="step-check-item checked">
+                <div class="step-check-box checked-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="white" stroke-width="3">
+                    <polyline points="20,6 9,17 4,12" />
+                  </svg></div>
+                <span>✉️ Gmail Messages</span>
+              </div>
+              <div class="step-check-item checked">
+                <div class="step-check-box checked-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="white" stroke-width="3">
+                    <polyline points="20,6 9,17 4,12" />
+                  </svg></div>
+                <span>📁 Google Drive Files</span>
+              </div>
+              <div class="step-check-item checked">
+                <div class="step-check-box checked-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="white" stroke-width="3">
+                    <polyline points="20,6 9,17 4,12" />
+                  </svg></div>
+                <span>🖼️ Google Photos</span>
+              </div>
+              <div class="step-check-item">
+                <div class="step-check-box"></div>
+                <span>📅 Calendar Events</span>
+              </div>
+              <div class="step-check-item">
+                <div class="step-check-box"></div>
+                <span>👤 Contacts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="step-3">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
+              </svg>
+            </div>
+            <h3>Watch It Happen in Real-Time</h3>
+            <p>SmartBanana streams live progress using Server-Sent Events (SSE). Watch per-service progress bars fill up
+              and read real-time log messages as each email, file, and photo is securely transferred.</p>
+          </div>
+          <div class="step-visual step-visual-3">
+            <div class="mini-progress">
+              <div class="mini-progress-row">
+                <span>Gmail</span>
+                <div class="mini-bar">
+                  <div class="mini-bar-fill" style="width:100%;background:#34A853"></div>
+                </div>
+                <span>100%</span>
+              </div>
+              <div class="mini-progress-row">
+                <span>Drive</span>
+                <div class="mini-bar">
+                  <div class="mini-bar-fill" style="width:78%;background:#4285F4"></div>
+                </div>
+                <span>78%</span>
+              </div>
+              <div class="mini-progress-row">
+                <span>Photos</span>
+                <div class="mini-bar">
+                  <div class="mini-bar-fill" style="width:45%;background:#FBBC05"></div>
+                </div>
+                <span>45%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step step-reverse" id="step-4">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22,4 12,14.01 9,11.01" />
+              </svg>
+            </div>
+            <h3>Migration Complete!</h3>
+            <p>SmartBanana confirms every transferred item and marks the job complete. All your data is now available in
+              the destination account. No data is ever stored on SmartBanana's servers — only your Google accounts have
+              it.</p>
+          </div>
+          <div class="step-visual step-visual-4">
+            <div class="step-complete-card">
+              <div class="step-complete-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#34A853" stroke-width="2.5">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22,4 12,14.01 9,11.01" />
+                </svg>
+              </div>
+              <div class="step-complete-text">Migration Completed</div>
+              <div class="step-complete-sub">All 6 services transferred ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECURITY ===================== -->
+  <section class="section security-section" id="security">
+    <div class="container">
+      <div class="security-wrapper">
+        <div class="security-content">
+          <div class="section-badge">Security & Privacy</div>
+          <h2 class="section-title">Your data never<br /><b>leaves your control</b></h2>
+          <p class="section-subtitle" style="text-align:left;">SmartBanana was designed from day one with a
+            privacy-first architecture. We never store, read, or log your personal data.</p>
+
+          <div class="security-list">
+            <div class="security-item" id="sec-item-1">
+              <div class="security-item-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div>
+                <h4>Minimum OAuth Scopes</h4>
+                <p>SmartBanana only requests the exact permissions required for the services you choose to migrate —
+                  nothing more, nothing less.</p>
+              </div>
+            </div>
+            <div class="security-item" id="sec-item-2">
+              <div class="security-item-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <div>
+                <h4>Zero Content Logging</h4>
+                <p>We never read or log the content of your emails, files, photos, or notes. Only high-level metadata
+                  like file counts and progress is tracked.</p>
+              </div>
+            </div>
+            <div class="security-item" id="sec-item-3">
+              <div class="security-item-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
+                </svg>
+              </div>
+              <div>
+                <h4>Direct Google API Transfers</h4>
+                <p>Data flows directly between your Google accounts via Google's official APIs. SmartBanana acts as an
+                  orchestrator — it never touches your actual data bytes.</p>
+              </div>
+            </div>
+            <div class="security-item" id="sec-item-4">
+              <div class="security-item-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <div>
+                <h4>Fully Revocable Access</h4>
+                <p>Disconnect any account at any time from Google's security dashboard at
+                  myaccount.google.com/permissions — instant revocation, no trace left.</p>
+              </div>
+            </div>
+            <div class="security-item" id="sec-item-5">
+              <div class="security-item-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </div>
+              <div>
+                <h4>In-Memory Sessions Only</h4>
+                <p>OAuth tokens are held in thread-safe in-memory storage for the migration session only — no persistent
+                  database, no disk writes, no third-party SaaS involved.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="security-visual">
+          <div class="security-shield-wrap">
+            <div class="security-shield-bg"></div>
+            <div class="security-shield">
+              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="url(#shield-grad)" stroke-width="1.5">
+                <defs>
+                  <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="100%" stop-color="#a855f7" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9,12 11,14 15,10" stroke="url(#shield-grad)" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="security-orbit security-orbit-1">
+              <div class="security-orbit-dot"></div>
+            </div>
+            <div class="security-orbit security-orbit-2">
+              <div class="security-orbit-dot"></div>
+            </div>
+            <div class="security-labels">
+              <div class="sec-label sec-label-1">OAuth2</div>
+              <div class="sec-label sec-label-2">Zero Logs</div>
+              <div class="sec-label sec-label-3">HTTPS</div>
+              <div class="sec-label sec-label-4">No Storage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DATA TYPES DEEP DIVE ===================== -->
+  <section class="section datatypes-section" id="datatypes">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">What Gets Migrated</div>
+        <h2 class="section-title">Every byte of your<br /><span class="gradient-text">Google Workspace</span></h2>
+      </div>
+
+      <div class="datatypes-grid">
+        <div class="datatype-card" id="dt-gmail">
+          <div class="datatype-icon" style="background:rgba(234,67,53,0.15);color:#EA4335;">✉️</div>
+          <h3>Gmail</h3>
+          <p>All inbox messages, sent items, labels, and threads transferred to your new Gmail account with full
+            metadata preservation.</p>
+          <div class="datatype-limit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            250 quota units/sec · Auto-paced for large inboxes
+          </div>
+        </div>
+
+        <div class="datatype-card" id="dt-drive">
+          <div class="datatype-icon" style="background:rgba(66,133,244,0.15);color:#4285F4;">📁</div>
+          <h3>Google Drive</h3>
+          <p>Files, folders, and nested directory structures migrated with original names, MIME types, and creation
+            timestamps intact.</p>
+          <div class="datatype-limit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            12,000 req/min · Batched for large drives
+          </div>
+        </div>
+
+        <div class="datatype-card" id="dt-photos">
+          <div class="datatype-icon" style="background:rgba(52,168,83,0.15);color:#34A853;">🖼️</div>
+          <h3>Google Photos</h3>
+          <p>Full-resolution photos and videos from your library, transferred to your new Google Photos account without
+            quality loss.</p>
+          <div class="datatype-limit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            10,000 uploads/day · Schedule for large libraries
+          </div>
+        </div>
+
+        <div class="datatype-card" id="dt-calendar">
+          <div class="datatype-icon" style="background:rgba(251,188,5,0.15);color:#FBBC05;">📅</div>
+          <h3>Calendar Events</h3>
+          <p>All calendar events, recurring schedules, reminders, and meeting metadata synced to your new Calendar
+            account.</p>
+          <div class="datatype-limit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            Standard calendar API quotas · Typically fast
+          </div>
+        </div>
+
+        <div class="datatype-card" id="dt-contacts">
+          <div class="datatype-icon" style="background:rgba(234,67,53,0.15);color:#EA4335;">👤</div>
+          <h3>Contacts</h3>
+          <p>Names, emails, phone numbers, addresses, and custom contact fields — complete contact book migration with
+            automatic rate-limit pausing.</p>
+          <div class="datatype-limit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            90 writes/min · Auto 61-sec pause every 90 contacts
+          </div>
+        </div>
+
+        <div class="datatype-card" id="dt-keep">
+          <div class="datatype-icon" style="background:rgba(251,188,5,0.15);color:#FBBC05;">📝</div>
+          <h3>Keep Notes</h3>
+          <p>All your Google Keep notes with titles, body content, and timestamps migrated to your new account's notes
+            storage.</p>
+          <div class="datatype-limit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            Standard Notes API · Fast for most users
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section class="section pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Plans & Pricing</div>
+        <h2 class="section-title">Power your migrations with<br /><b>SmartBanana Premium</b></h2>
+        <p class="section-subtitle">Choose a plan that fits your digital life. Start backing up, migrating, and taking
+          custody of your data today.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <!-- Card 1: Free Plan -->
+        <div class="pricing-card" id="pricing-free">
+          <div class="pricing-card-header">
+            <div class="pricing-card-eyebrow free-eyebrow">Basic Tier</div>
+            <div class="pricing-plan-name">SmartBanana Free</div>
+            <div class="pricing-price">
+              <span class="pricing-amount">$0</span>
+              <span class="pricing-period">/month</span>
+            </div>
+            <div class="pricing-storage">One-Time Migration</div>
+            <p class="pricing-desc">Unlock basic migration tools to move your personal Google accounts in minutes.</p>
+          </div>
+          <div class="pricing-benefits">
+            <div class="pricing-benefits-title">Includes:</div>
+            <ul class="pricing-features">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>2 Connected Google Accounts</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>All 6 Data Types (Mail, Drive, etc.)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Real-Time SSE Progress Streams</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>AI Migration Assistant support</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Local Docker container deployment</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#invite-modal" class="btn btn-outline btn-invite-trigger" id="pricing-free-btn">
+            Request Invite
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M9 1L7.59 2.41L13.17 8H1V10H13.17L7.59 15.59L9 17L17 9L9 1Z" fill="currentColor"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 2: Pro Plan (The Featured card with conic glowing gradient border) -->
+        <div class="pricing-card pricing-card-pro" id="pricing-pro">
+          <div class="pricing-card-pro-bg"></div>
+          <div class="pricing-card-glow-wrap">
+            <div class="pricing-card-glow-spin"></div>
+          </div>
+          <div class="pricing-card-header">
+            <div class="pricing-card-eyebrow highlighted-eyebrow">Recommended</div>
+            <div class="pricing-plan-name">SmartBanana Pro</div>
+            <div class="pricing-price">
+              <span class="pricing-amount">$9</span>
+              <span class="pricing-period">/month</span>
+            </div>
+            <div class="pricing-storage">Cross-Platform Sync</div>
+            <p class="pricing-desc">For power users who migrate frequently or maintain active multi-cloud archives.</p>
+          </div>
+          <div class="pricing-benefits">
+            <div class="pricing-benefits-title">Includes everything in Free, and:</div>
+            <ul class="pricing-features">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#a855f7" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Unlimited Connected Cloud Accounts</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#a855f7" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Cross-Platform Sync (Google ↔ Microsoft)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#a855f7" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Scheduled routine background migrations</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#a855f7" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Migration history & audit logs export</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#invite-modal" class="btn btn-primary btn-invite-trigger" id="pricing-pro-btn">
+            Request Pro Invite
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M9 1L7.59 2.41L13.17 8H1V10H13.17L7.59 15.59L9 17L17 9L9 1Z" fill="currentColor"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 3: Team Plan -->
+        <div class="pricing-card" id="pricing-team">
+          <div class="pricing-card-header">
+            <div class="pricing-card-eyebrow team-eyebrow">Business Tier</div>
+            <div class="pricing-plan-name">SmartBanana Team</div>
+            <div class="pricing-price">
+              <span class="pricing-amount">$29</span>
+              <span class="pricing-period">/month</span>
+            </div>
+            <div class="pricing-storage">On-Premises & Bulk</div>
+            <p class="pricing-desc">For IT administrators and teams managing migrations and local network backups at
+              scale.</p>
+          </div>
+          <div class="pricing-benefits">
+            <div class="pricing-benefits-title">Includes everything in Pro, and:</div>
+            <ul class="pricing-features">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#34A853" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>On-Premises Sync (SFTP, SMB, Exchange, NAS)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#34A853" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Bulk multi-user migration jobs</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#34A853" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Up to 10 team member seats</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#34A853" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>API integration access keys</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="8.5" stroke="#34A853" stroke-width="1.5" fill="none"></circle>
+                  <path d="M5.5 9.5 L8 12 L12.5 6.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                <span>Custom private network deployment support</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#invite-modal" class="btn btn-outline btn-invite-trigger" id="pricing-team-btn">
+            Request Team Invite
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M9 1L7.59 2.41L13.17 8H1V10H13.17L7.59 15.59L9 17L17 9L9 1Z" fill="currentColor"></path>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">FAQ</div>
+        <h2 class="section-title">Common <b>questions</b> answered</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item" id="faq-1">
+          <button class="faq-question" id="faq-btn-1" aria-expanded="false">
+            <span>Is my data ever stored on SmartBanana's servers?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5">
+              <polyline points="6,9 12,15 18,9" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-ans-1">
+            <p><strong>No.</strong> SmartBanana never stores your actual data. All data transfers happen directly
+              between your Google accounts via Google's official APIs. OAuth tokens are held in server memory only for
+              the duration of your session — there is no database, no disk writes, and no third-party cloud storage
+              involved.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-2">
+          <button class="faq-question" id="faq-btn-2" aria-expanded="false">
+            <span>What happens if the migration hits a rate limit?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5">
+              <polyline points="6,9 12,15 18,9" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-ans-2">
+            <p>SmartBanana has built-in automatic backoff and retry handling. For example, when migrating Contacts, it
+              automatically pauses for 61 seconds after every 90 contacts to respect Google's 90 writes/minute quota —
+              then resumes automatically. You'll see this reflected in the live progress log. No data is lost.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-3">
+          <button class="faq-question" id="faq-btn-3" aria-expanded="false">
+            <span>Can I undo a migration after it's complete?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5">
+              <polyline points="6,9 12,15 18,9" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-ans-3">
+            <p>SmartBanana does not have an automatic rollback feature — once data is copied to the destination account,
+              it stays there. We strongly recommend using <strong>Google Takeout</strong> to create a full backup of
+              both accounts before starting a large migration. Data in the source account is never deleted by
+              SmartBanana.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-4">
+          <button class="faq-question" id="faq-btn-4" aria-expanded="false">
+            <span>Do both Google accounts need to be from the same Google Workspace?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5">
+              <polyline points="6,9 12,15 18,9" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-ans-4">
+            <p>No! You can migrate between any two Google accounts — personal Gmail to Gmail, Gmail to Google Workspace,
+              Workspace to Workspace, or any combination. The only requirement is that both accounts authenticate
+              successfully via Google OAuth2.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-5">
+          <button class="faq-question" id="faq-btn-5" aria-expanded="false">
+            <span>How long does a full migration take?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5">
+              <polyline points="6,9 12,15 18,9" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-ans-5">
+            <p>It depends on the volume of data and Google API quotas. Typical estimates: Gmail (50k+ emails) — 2-3
+              hours; large Drive (100GB+) — several hours; Photos (20GB+) — may require multiple days due to the 10,000
+              uploads/day limit. We recommend scheduling large migrations overnight for best results.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-6">
+          <button class="faq-question" id="faq-btn-6" aria-expanded="false">
+            <span>Can I self-host SmartBanana?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5">
+              <polyline points="6,9 12,15 18,9" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-ans-6">
+            <p>Absolutely! SmartBanana is fully self-hostable. The entire stack — Rust backend (Axum) and Next.js
+              frontend — can be run with a single <code>docker-compose up --build</code> command. You just need to set
+              up a Google Cloud project with the required OAuth credentials. Full setup instructions are in the README.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-7">
+          <button class="faq-question" id="faq-btn-7" aria-expanded="false">
+            <span>How does the On-Premises migration work and is it secure?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5">
+              <polyline points="6,9 12,15 18,9" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-ans-7">
+            <p><strong>Extremely secure.</strong> When you connect an On-Premises Server (like a local NAS, Samba share,
+              SFTP host, or on-premises IMAP/Exchange email system), SmartBanana acts as a direct end-to-end bridge.
+              Because SmartBanana can be self-hosted in your own network using Docker, your local server credentials and
+              files never leave your private subnet, ensuring compliance and maximum throughput.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="section cta-section" id="get-started">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-bg-orb cta-orb-1"></div>
+        <div class="cta-bg-orb cta-orb-2"></div>
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to migrate your<br /><span class="gradient-text">Cloud Workspace?</span></h2>
+          <p class="cta-subtitle">Join thousands of users who've safely moved their emails, files, calendars, and photos between clouds with
+            SmartBanana. Free to start, no credit card required.</p>
+          <div class="cta-actions">
+            <a href="#invite-modal" class="btn btn-primary btn-xl btn-invite-trigger" id="cta-main-btn">
+              <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  fill="#4285F4" />
+                <path
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  fill="#34A853" />
+                <path
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                  fill="#FBBC05" />
+                <path
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  fill="#EA4335" />
+              </svg> -->
+              Request Invite
+            </a>
+            <a href="https://github.com" class="btn btn-ghost btn-xl" id="cta-github-btn" target="_blank"
+              rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+              </svg>
+              View on GitHub
+            </a>
+          </div>
+          <p class="cta-note">Open source · Self-hostable · No credit card required</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" id="footer-logo">
+            <div class="logo-icon">
+              <svg width="24" height="24" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <path id="t"
+                    d="M -3.5,2 L -0.6,-3 A 0.8,0.8 0 0 1 0.6,-3 L 3.5,2 A 0.8,0.8 0 0 1 2.8,3 L -2.8,3 A 0.8,0.8 0 0 1 -3.5,2 Z" />
+                </defs>
+                <!-- Row 0 Blue Circles -->
+                <circle cx="13" cy="12.5" r="1.8" fill="#1a73e8" />
+                <circle cx="22" cy="12.5" r="1.8" fill="#1a73e8" />
+                <circle cx="31" cy="12.5" r="1.8" fill="#1a73e8" />
+                <circle cx="40" cy="12.5" r="1.8" fill="#1a73e8" />
+                <circle cx="49" cy="12.5" r="1.8" fill="#1a73e8" />
+                <circle cx="58" cy="12.5" r="1.8" fill="#1a73e8" />
+                <circle cx="67" cy="12.5" r="1.8" fill="#1a73e8" />
+                <!-- Row 0 Triangles -->
+                <use href="#t" x="13" y="23" fill="#ffb7d5" />
+                <use href="#t" x="22" y="23" fill="#ffb7d5" />
+                <use href="#t" x="31" y="23" fill="#ffb7d5" />
+                <use href="#t" x="40" y="23" fill="#ffd100" />
+                <use href="#t" x="49" y="23" fill="#ffd100" />
+                <use href="#t" x="58" y="23" fill="#ea4335" />
+                <use href="#t" x="67" y="23" fill="#34a853" />
+                <!-- Row 1 Triangles -->
+                <use href="#t" x="17.5" y="30.8" fill="#ffb7d5" />
+                <use href="#t" x="26.5" y="30.8" fill="#ffb7d5" />
+                <use href="#t" x="35.5" y="30.8" fill="#ffd100" />
+                <use href="#t" x="44.5" y="30.8" fill="#ffd100" />
+                <use href="#t" x="53.5" y="30.8" fill="#ea4335" />
+                <use href="#t" x="62.5" y="30.8" fill="#34a853" />
+                <!-- Row 2 Triangles -->
+                <use href="#t" x="22" y="38.6" fill="#ffb7d5" />
+                <use href="#t" x="31" y="38.6" fill="#ffd100" />
+                <use href="#t" x="40" y="38.6" fill="#ffd100" />
+                <use href="#t" x="49" y="38.6" fill="#ea4335" />
+                <use href="#t" x="58" y="38.6" fill="#34a853" />
+                <!-- Row 3 Triangles -->
+                <use href="#t" x="26.5" y="46.4" fill="#ffd100" />
+                <use href="#t" x="35.5" y="46.4" fill="#ffd100" />
+                <use href="#t" x="44.5" y="46.4" fill="#ea4335" />
+                <use href="#t" x="53.5" y="46.4" fill="#34a853" />
+                <!-- Row 4 Triangles -->
+                <use href="#t" x="31" y="54.2" fill="#ea4335" />
+                <use href="#t" x="40" y="54.2" fill="#ea4335" />
+                <use href="#t" x="49" y="54.2" fill="#34a853" />
+                <!-- Row 5 Triangles -->
+                <use href="#t" x="35.5" y="62" fill="#34a853" />
+                <use href="#t" x="44.5" y="62" fill="#34a853" />
+                <!-- Row 6 Triangles -->
+                <use href="#t" x="40" y="69.8" fill="#34a853" />
+              </svg>
+            </div>
+            <span>SmartBanana</span>
+          </a>
+          <p class="footer-brand-desc">Secure, fast, and open-source Google Workspace migration — built on Rust and
+            Next.js.</p>
+          <div class="footer-tech-badges">
+            <span class="tech-badge" title="Rust backend">🦀 Rust</span>
+            <span class="tech-badge" title="Next.js frontend">⚡ Next.js</span>
+            <span class="tech-badge" title="Docker">🐳 Docker</span>
+          </div>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-links-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#features" id="footer-features">Features</a></li>
+              <li><a href="#how-it-works" id="footer-howitworks">How It Works</a></li>
+              <li><a href="#pricing" id="footer-pricing">Pricing</a></li>
+              <li><a href="#faq" id="footer-faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h4>Data Types</h4>
+            <ul>
+              <li><a href="#datatypes" id="footer-gmail">Gmail</a></li>
+              <li><a href="#datatypes" id="footer-drive">Google Drive</a></li>
+              <li><a href="#datatypes" id="footer-photos">Google Photos</a></li>
+              <li><a href="#datatypes" id="footer-calendar">Calendar</a></li>
+              <li><a href="#datatypes" id="footer-contacts">Contacts</a></li>
+              <li><a href="#datatypes" id="footer-keep">Keep Notes</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h4>Open Source</h4>
+            <ul>
+              <li><a href="https://github.com" id="footer-github" target="_blank">GitHub</a></li>
+              <li><a href="#" id="footer-readme">README</a></li>
+              <li><a href="#security" id="footer-security">Security</a></li>
+              <li><a href="#" id="footer-api">API Reference</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 SmartBanana. Open-source project. Built with ❤️ and 🦀</p>
+        <p class="footer-legal">
+          <a href="#" id="footer-privacy">Privacy Policy</a>
+          <span>·</span>
+          <a href="#" id="footer-terms">Terms of Service</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== INVITE MODAL ===================== -->
+  <div class="modal-overlay" id="invite-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      
+      <div class="modal-header">
+        <div class="modal-logo">
+          <svg width="36" height="36" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="modal-t"
+                d="M -3.5,2 L -0.6,-3 A 0.8,0.8 0 0 1 0.6,-3 L 3.5,2 A 0.8,0.8 0 0 1 2.8,3 L -2.8,3 A 0.8,0.8 0 0 1 -3.5,2 Z" />
+            </defs>
+            <!-- Row 0 Blue Circles -->
+            <circle cx="13" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="22" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="31" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="40" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="49" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="58" cy="12.5" r="1.8" fill="#1a73e8" />
+            <circle cx="67" cy="12.5" r="1.8" fill="#1a73e8" />
+            <!-- Row 0 Triangles -->
+            <use href="#modal-t" x="13" y="23" fill="#ffb7d5" />
+            <use href="#modal-t" x="22" y="23" fill="#ffb7d5" />
+            <use href="#modal-t" x="31" y="23" fill="#ffb7d5" />
+            <use href="#modal-t" x="40" y="23" fill="#ffd100" />
+            <use href="#modal-t" x="49" y="23" fill="#ffd100" />
+            <use href="#modal-t" x="58" y="23" fill="#ea4335" />
+            <use href="#modal-t" x="67" y="23" fill="#34a853" />
+            <!-- Row 1 Triangles -->
+            <use href="#modal-t" x="17.5" y="30.8" fill="#ffb7d5" />
+            <use href="#modal-t" x="26.5" y="30.8" fill="#ffb7d5" />
+            <use href="#modal-t" x="35.5" y="30.8" fill="#ffd100" />
+            <use href="#modal-t" x="44.5" y="30.8" fill="#ffd100" />
+            <use href="#modal-t" x="53.5" y="30.8" fill="#ea4335" />
+            <use href="#modal-t" x="62.5" y="30.8" fill="#34a853" />
+            <!-- Row 2 Triangles -->
+            <use href="#modal-t" x="22" y="38.6" fill="#ffb7d5" />
+            <use href="#modal-t" x="31" y="38.6" fill="#ffd100" />
+            <use href="#modal-t" x="40" y="38.6" fill="#ffd100" />
+            <use href="#modal-t" x="49" y="38.6" fill="#ea4335" />
+            <use href="#modal-t" x="58" y="38.6" fill="#34a853" />
+            <!-- Row 3 Triangles -->
+            <use href="#modal-t" x="26.5" y="46.4" fill="#ffd100" />
+            <use href="#modal-t" x="35.5" y="46.4" fill="#ffd100" />
+            <use href="#modal-t" x="44.5" y="46.4" fill="#ea4335" />
+            <use href="#modal-t" x="53.5" y="46.4" fill="#34a853" />
+            <!-- Row 4 Triangles -->
+            <use href="#modal-t" x="31" y="54.2" fill="#ea4335" />
+            <use href="#modal-t" x="40" y="54.2" fill="#ea4335" />
+            <use href="#modal-t" x="49" y="54.2" fill="#34a853" />
+            <!-- Row 5 Triangles -->
+            <use href="#modal-t" x="35.5" y="62" fill="#34a853" />
+            <use href="#modal-t" x="44.5" y="62" fill="#34a853" />
+            <!-- Row 6 Triangles -->
+            <use href="#modal-t" x="40" y="69.8" fill="#34a853" />
+          </svg>
+        </div>
+        <h3 id="modal-title" class="modal-title">SmartBanana Portal</h3>
+        <p class="modal-subtitle">SmartBanana is currently invite-only. Enter your code to get started, or request access below.</p>
+      </div>
+      
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" id="tab-btn-code" data-tab="code">Enter Code</button>
+        <button class="modal-tab-btn" id="tab-btn-request" data-tab="request">Request Invite</button>
+      </div>
+      
+      <!-- Content Pane 1: Enter Code -->
+      <div class="modal-pane active" id="pane-code">
+        <form class="modal-form" id="form-enter-code">
+          <div class="form-group">
+            <label for="invite-code">Invite Code</label>
+            <input type="text" id="invite-code" class="modal-input" placeholder="e.g. BANANA-XXXX" autocomplete="off" required>
+            <div class="modal-error-msg" id="code-error-msg">Please enter a valid invite code starting with BANANA-.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="btn-submit-code">
+            Verify & Proceed
+          </button>
+        </form>
+      </div>
+      
+      <!-- Content Pane 2: Request Invite -->
+      <div class="modal-pane" id="pane-request">
+        <form class="modal-form" id="form-request-invite">
+          <div class="form-group">
+            <label for="request-name">Full Name</label>
+            <input type="text" id="request-name" class="modal-input" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label for="request-email">Email Address</label>
+            <input type="email" id="request-email" class="modal-input" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="request-usecase">Migration Use Case</label>
+            <textarea id="request-usecase" class="modal-input" rows="3" placeholder="Describe your migration needs (e.g., student migration, backup to local NAS)" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="btn-submit-request">
+            Submit Waitlist Request
+          </button>
+        </form>
+      </div>
+
+      <!-- Success Screen (Hidden initially) -->
+      <div class="modal-success-screen" id="modal-success">
+        <div class="success-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <h4 id="success-title">Success!</h4>
+        <p id="success-message">You are now on the waitlist.</p>
+        <button class="btn btn-primary" id="success-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
